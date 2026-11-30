@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tinkel - Smart To-Do with Alarm</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="box">
+  <h1>Tinkel <span>✨</span></h1>
+  <p class="subtitle">Smart Task Manager - by Priyanshi Joshi</p>
+
+  <div class="notify-bar">
+    🔔 Reminder ke liye notification ON karo!
+    <button onclick="askNotification()">Allow Notification</button>
+    <button onclick="testAlarm()" style="background:#6c5ce7">🔊 Alarm Test Karo</button>
+  </div>
+
+  <div id="stopAlarmBox">
+    ⏰ ALARM BAJ RAHA HAI! Task ka time ho gaya!
+    <button onclick="stopAlarm()">STOP ALARM 🛑</button>
+  </div>
+
+  <label>Task Kya Hai? *</label>
+  <input type="text" id="taskInput" placeholder="e.g. Power BI ka dashboard banana hai">
+
+  <div class="row">
+    <div><label>Date *</label><input type="date" id="taskDate"></div>
+    <div><label>Time *</label><input type="time" id="taskTime"></div>
+  </div>
+
+  <label>Priority</label>
+  <select id="taskPriority">
+    <option value="High">🔴 High - Jaldi karna hai</option>
+    <option value="Medium" selected>🟡 Medium</option>
+    <option value="Low">🟢 Low - Baad me kar sakte hai</option>
+  </select>
+
+  <label>🔊 Alarm Tune Chunno</label>
+  <select id="alarmTune">
+    <option value="beep">🔔 Beep - Halki Awaaz</option>
+    <option value="alarm" selected>⏰ Alarm - Zor Se Bajega</option>
+    <option value="bell">🎵 Soft Bell - Pyari Awaaz</option>
+    <option value="custom">📁 Meri Khud Ki Tune / Gaana</option>
+  </select>
+
+  <div id="customUpload">
+    <input type="file" id="customFile" accept="audio/*">
+    <small>Apna koi MP3 gaana chunno, wahi alarm me bajega</small>
+  </div>
+
+  <label>Note (Optional)</label>
+  <input type="text" id="taskNote" placeholder="e.g. Sir ko bhejna hai, mat bhoolna">
+
+  <button class="add-btn" onclick="addTask()">+ Task Add Karo + Reminder + Alarm Lagao</button>
+
+  <div class="filters">
+    <button onclick="filterTask('all')" id="btn-all" class="active">All Tasks</button>
+    <button onclick="filterTask('active')" id="btn-active">Pending</button>
+    <button onclick="filterTask('done')" id="btn-done">Done</button>
+    <button onclick="filterTask('today')" id="btn-today">Aaj Ke Task</button>
+  </div>
+
+  <ul id="taskList"></ul>
+  <div class="count" id="countText"></div>
+</div>
+
+<audio id="alarmAudio" loop></audio>
+<script src="script.js"></script>
+</body>
+</html>
